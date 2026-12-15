@@ -25,7 +25,7 @@ async function guard(s,remote=false){
 }
 async function stop(reason='Сессия остановлена'){
  if(ending)return;ending=true;note=reason;let s=null;
- try{s=await state();await setState(null);await chrome.alarms.clear(EXPIRY);await chrome.alarms.clear(WAKE);try{await chrome.permissions.remove({origins:ORIGINS});}catch{}if(s){try{await api('/api/session/stop','POST',{id:s.id});}catch{}}
+ try{s=await state();await setState(null);await chrome.alarms.clear(EXPIRY);await chrome.alarms.clear(WAKE);if(s){try{await api('/api/session/stop','POST',{id:s.id});}catch{}}try{if(await chrome.permissions.contains({origins:ORIGINS}))await chrome.permissions.remove({origins:ORIGINS});}catch{}
  }finally{ending=false;}
 }
 async function start(minutes){
@@ -142,12 +142,13 @@ async function runLoop(){
   }
  }finally{loopRunning=false;}
 }
+chrome.action.onClicked.addListener(()=>chrome.tabs.create({url:chrome.runtime.getURL('session.html')}));
 chrome.runtime.onMessage.addListener((m,sender,reply)=>{
  if(sender.id!==chrome.runtime.id)return false;
  (async()=>{
   if(m.type==='start'){const s=await start(m.minutes);return {ok:true,active:true,...s};}
   if(m.type==='stop'){await stop();return {ok:true};}
-  if(m.type==='status'){let s=await state();if(s&&Date.now()>=s.expiresAt){await stop('Время истекло');s=null;}if(!s&&!starting&&!ending)await chrome.permissions.remove({origins:ORIGINS}).catch(()=>{});if(s)runLoop();return {ok:true,active:!!s,...s,note};}
+  if(m.type==='status'){let s=await state();if(s&&Date.now()>=s.expiresAt){await stop('Время истекло');s=null;}if(!s&&!starting&&!ending&&await chrome.permissions.contains({origins:ORIGINS}))await chrome.permissions.remove({origins:ORIGINS}).catch(()=>{});if(s)runLoop();return {ok:true,active:!!s,...s,note};}
   return {ok:false,error:'Неизвестная команда'};
  })().then(reply,e=>reply({ok:false,error:String(e.message||e)}));return true;
 });

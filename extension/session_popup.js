@@ -15,11 +15,11 @@ async function refresh(){
 $('start').onclick=async()=>{
  if(working)return;working=true;$('start').disabled=true;
  try{
-  const granted=await chrome.permissions.request({origins:['<all_urls>']});
+  const granted=await chrome.permissions.request({origins:['<all_urls>','http://127.0.0.1/*']});
   if(!granted)throw Error('Разрешение не предоставлено.');
   const s=await chrome.runtime.sendMessage({type:'start',minutes:Number($('minutes').value)});
   if(!s?.ok)throw Error(s?.error||'Не удалось начать сессию');
- }catch(e){try{await chrome.runtime.sendMessage({type:'stop'});await chrome.permissions.remove({origins:['<all_urls>']});}catch{}status(e.message,true);working=false;$('start').disabled=false;return;}
+ }catch(e){try{await chrome.runtime.sendMessage({type:'stop'});await chrome.permissions.remove({origins:['<all_urls>']});}catch{}status('Не удалось начать: '+e.message,true);working=false;$('start').disabled=false;return;}
  working=false;await refresh();
 };
 $('stop').onclick=async()=>{working=true;$('stop').disabled=true;try{const s=await chrome.runtime.sendMessage({type:'stop'});if(!s?.ok)throw Error(s?.error||'Ошибка остановки');}catch(e){status(e.message,true);}finally{working=false;$('stop').disabled=false;await refresh();}};

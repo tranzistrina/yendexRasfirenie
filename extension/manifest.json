@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Local Browser Bridge",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Временная пользовательская сессия для пакетного чтения веб-страниц и снимков в отдельном окне.",
   "permissions": [
     "activeTab",
@@ -10,7 +10,7 @@
     "alarms"
   ],
   "host_permissions": [
-    "http://127.0.0.1:59924/*"
+    "http://127.0.0.1/*"
   ],
   "optional_host_permissions": [
     "<all_urls>"
@@ -19,7 +19,6 @@
     "service_worker": "worker.js"
   },
   "action": {
-    "default_title": "Local Browser Bridge",
-    "default_popup": "session.html"
+    "default_title": "Local Browser Bridge"
   }
 }
