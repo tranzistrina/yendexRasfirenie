@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Browser Bridge</title><link rel="stylesheet" href="popup.css"></head>
+<body><header><span>LOCAL BROWSER BRIDGE</span><h1>Снимок страницы</h1><p>Доступ к активной вкладке только по твоему действию.</p></header>
+<main><div id="status" role="status">Открой сайт, затем нажми «Прочитать страницу».</div><button id="collect">Прочитать страницу</button>
+<section id="capture" hidden><h2 id="title"></h2><p id="url" class="muted"></p><label>Что сохранить<select id="scope"><option value="main">Основной видимый текст</option><option value="selection">Выделенный текст</option><option value="structure">Текст, ссылки и таблицы</option></select></label>
+<label>Данные страницы (можно отредактировать)<textarea id="preview" rows="8"></textarea></label><div id="stats" class="muted"></div>
+<label><input id="includeShot" type="checkbox" checked> Приложить снимок видимой вкладки</label><label>Обрезать сверху<input id="cropTop" type="range" min="0" max="60" value="10"></label><label>Обрезать снизу<input id="cropBottom" type="range" min="0" max="30" value="0"></label><img id="image" alt="Предпросмотр снимка"><p class="muted">Убери конфиденциальные данные из текста. При необходимости отключи снимок. Файлы сохраняются локально.</p>
+<label><input id="confirm" type="checkbox"> Проверил данные и разрешаю сохранение</label><button id="send" disabled>Сохранить в Browser Bridge</button><button id="download" class="secondary">Скачать JSON</button></section>
+<button id="dashboard" class="secondary">Открыть локальную панель</button></main><script src="config.js"></script><script src="popup.js"></script></body></html>

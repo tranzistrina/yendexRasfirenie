@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Local Browser Bridge",
+  "version": "1.0.0",
+  "description": "Сохранение данных выбранной веб-страницы и снимка в локальный API после подтверждения.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:59924/*"
+  ],
+  "action": {
+    "default_title": "Local Browser Bridge",
+    "default_popup": "popup.html"
+  }
+}

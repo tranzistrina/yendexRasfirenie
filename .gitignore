@@ -1,0 +1,7 @@
+local_data/
+extension/config.js
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+*.zip
