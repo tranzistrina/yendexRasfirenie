@@ -1,17 +1,25 @@
 {
   "manifest_version": 3,
   "name": "Local Browser Bridge",
-  "version": "1.0.0",
-  "description": "Сохранение данных выбранной веб-страницы и снимка в локальный API после подтверждения.",
+  "version": "2.0.0",
+  "description": "Временная пользовательская сессия для пакетного чтения веб-страниц и снимков в отдельном окне.",
   "permissions": [
     "activeTab",
-    "scripting"
+    "scripting",
+    "storage",
+    "alarms"
   ],
   "host_permissions": [
     "http://127.0.0.1:59924/*"
   ],
+  "optional_host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
   "action": {
     "default_title": "Local Browser Bridge",
-    "default_popup": "popup.html"
+    "default_popup": "session.html"
   }
 }

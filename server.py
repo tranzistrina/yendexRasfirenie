@@ -112,9 +112,9 @@ def create_app(root=ROOT):
     def dashboard():
         rows=records()
         # Only metadata on this dashboard. Full captures require the local API key.
-        return render_template_string("""<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Local Browser Bridge</title><style>*{box-sizing:border-box}body{background:#f3f5f4;color:#263c39;font:16px system-ui;margin:0}main{max-width:980px;padding:24px;margin:auto}header{background:#17383b;color:#fff;padding:30px;border-radius:20px}h1{font-size:38px;margin:6px 0}article{background:white;border:1px solid #dfe5e1;border-radius:12px;padding:16px;margin:12px 0;overflow-wrap:anywhere}small,p{line-height:1.55}small{color:#60746e}code{background:#e8eeeb;padding:3px}a{color:#175b61}</style><main><header><small style="color:#a8d7ce">LOCAL • USER APPROVED</small><h1>Browser Bridge</h1><p>Локальный сбор данных выбранной вкладки</p></header><p>Сохранено: <b>{{rows|length}}</b>. Открой сайт, нажми значок расширения, проверь и сохрани данные.</p><p>Для чтения полных данных и снимков используй <code>python3 bridge_cli.py list</code> и <code>python3 bridge_cli.py get ID</code>. Данные не покидают компьютер.</p>{% for x in rows %}<article><b>{{x.title}}</b><p>{{x.url}}</p><small>{{x.created_at}} · {{'со снимком' if x.screenshot else 'без снимка'}} · {{x.id}}</small></article>{% else %}<article>Пока нет сохранённых страниц.</article>{% endfor %}</main></html>""",rows=rows)
+        return render_template_string("""<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Local Browser Bridge</title><style>*{box-sizing:border-box}body{background:#f3f5f4;color:#263c39;font:16px system-ui;margin:0}main{max-width:980px;padding:24px;margin:auto}header{background:#17383b;color:#fff;padding:30px;border-radius:20px}h1{font-size:38px;margin:6px 0}article{background:white;border:1px solid #dfe5e1;border-radius:12px;padding:16px;margin:12px 0;overflow-wrap:anywhere}small,p{line-height:1.55}small{color:#60746e}code{background:#e8eeeb;padding:3px}a{color:#175b61}</style><main><header><small style="color:#a8d7ce">LOCAL • USER APPROVED</small><h1>Browser Bridge</h1><p>Временная сессия и пакетный сбор данных</p></header><p>Сохранено: <b>{{rows|length}}</b>. Нажми значок расширения, выбери срок и начни сессию. Очередь: session_cli.py enqueue URL.</p><p>Для чтения полных данных и снимков используй <code>python3 bridge_cli.py list</code> и <code>python3 bridge_cli.py get ID</code>. Данные не покидают компьютер.</p>{% for x in rows %}<article><b>{{x.title}}</b><p>{{x.url}}</p><small>{{x.created_at}} · {{'со снимком' if x.screenshot else 'без снимка'}} · {{x.id}}</small></article>{% else %}<article>Пока нет сохранённых страниц.</article>{% endfor %}</main></html>""",rows=rows)
     @app.get("/health")
-    def health():return jsonify(ok=True,service="local-browser-bridge",version=1)
+    def health():return jsonify(ok=True,service="local-browser-bridge",version=2)
     @app.get("/api/captures")
     def listing():return jsonify(records())
     @app.get("/api/captures/<cid>")
@@ -140,6 +140,8 @@ def create_app(root=ROOT):
             return jsonify(ok=True,id=cid,screenshot=bool(shot)),201
         except (ValueError,TypeError,KeyError,binascii.Error,OSError,UnidentifiedImageError,Image.DecompressionBombError) as e:
             return jsonify(ok=False,error=str(e)[:160]),400
+    from session_api import install
+    install(app,private,clean_page,decode_shot)
     return app
 
 if __name__=="__main__":
