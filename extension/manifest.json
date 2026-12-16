@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "inhCommander Browser Bridge",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "Прямое облачное подключение браузера к inhCommander. Страницы, JS, CSS и файлы с правами ключа.",
   "permissions": [
     "tabs",
