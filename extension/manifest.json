@@ -1,24 +1,22 @@
 {
   "manifest_version": 3,
-  "name": "Local Browser Bridge",
-  "version": "2.0.1",
-  "description": "Временная пользовательская сессия для пакетного чтения веб-страниц и снимков в отдельном окне.",
+  "name": "inhCommander Browser Bridge",
+  "version": "3.0.0",
+  "description": "Прямое облачное подключение браузера к inhCommander. Страницы, JS, CSS и файлы с правами ключа.",
   "permissions": [
-    "activeTab",
-    "scripting",
+    "tabs",
+    "debugger",
     "storage",
     "alarms"
   ],
   "host_permissions": [
-    "http://127.0.0.1/*"
-  ],
-  "optional_host_permissions": [
-    "<all_urls>"
+    "https://i-exam.fun/*"
   ],
   "background": {
-    "service_worker": "worker.js"
+    "service_worker": "cloud-worker.js"
   },
   "action": {
-    "default_title": "Local Browser Bridge"
-  }
+    "default_title": "inhCommander · браузер"
+  },
+  "minimum_chrome_version": "120"
 }
